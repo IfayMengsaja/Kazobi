@@ -1,0 +1,32 @@
+KAZOBI - switch OBS scenes and play sounds from your phone
+
+FIRST TIME
+1. Open OBS (version 28 or newer). Tools > WebSocket Server Settings > tick "Enable WebSocket server" > OK.
+2. Double-click Kazobi.exe.
+   - "Windows protected your PC": choose More info > Run anyway. It appears because the app has no paid publisher certificate.
+   - Windows Firewall asks: choose Allow.
+3. Put the phone on the same Wi-Fi and scan the QR code.
+4. On the phone, use the browser menu > Add to Home screen.
+
+EVERY TIME
+Open OBS and Kazobi on the laptop, then Kazobi on the phone. Any order works.
+
+SOUNDS
+Drop sound files into Kazobi on the laptop. Point at a sound and press the slider button to edit it.
+To use your own picture, drop an image onto a sound, or choose "Use my own image" while editing.
+For viewers to hear the sounds, use ONE of these in OBS (both together plays every sound twice):
+   A. Settings > Audio > Desktop Audio = Default. Simple, but viewers hear everything on the laptop.
+   B. Add Application Audio Capture to every scene and pick [Kazobi.exe]: Kazobi Sound. Viewers hear only Kazobi from it.
+      Do not pick [msedge.exe]: Kazobi. That is only the window and has no sound.
+
+MICROPHONE FOR DISCORD
+1. Install VB-CABLE once from https://vb-audio.com/Cable/ (run the setup as administrator), then restart the laptop.
+2. If your speakers go silent afterwards, set them as the default output again in Windows sound settings.
+3. In Kazobi press Microphone, pick your microphone, press Turn on.
+4. In Discord: Settings > Voice & Video > Input Device = CABLE Output. Noise Suppression = Standard or None.
+In OBS keep using your real microphone, not CABLE Output, or viewers hear every sound twice.
+
+CLOSING
+Closing the window keeps Kazobi running near the clock. To quit: right-click its icon > Quit.
+
+Your data is in %APPDATA%\Kazobi.

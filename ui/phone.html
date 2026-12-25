@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kazobi</title>
+<meta name="theme-color" content="#12172b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Kazobi">
+<link rel="manifest" href="/app.webmanifest"><link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png"><link rel="stylesheet" href="/base.css">
+<style>
+body{min-height:100dvh;padding:calc(8px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(108px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+header{display:flex;align-items:center;gap:14px;height:52px;margin-bottom:10px}
+#state{display:flex;gap:12px;margin-left:auto}
+#link{width:70px;height:48px;display:grid;place-items:center;background:var(--ai2);border-radius:15px;transition:transform .15s var(--ease)}#link:active{transform:scale(.95)}
+#main{display:grid;gap:26px}
+section h2{margin-bottom:12px}
+#scenes,#pads{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#scenes.few{grid-template-columns:repeat(2,minmax(0,1fr))}
+#scenes .name,#pads .name{font-size:13px;min-height:40px;padding:0 9px}
+.few .name{font-size:15px!important;min-height:46px!important}
+.lost #main{opacity:.4;pointer-events:none}
+.empty{color:var(--soft);text-wrap:pretty;max-width:36ch}.empty b{display:block;color:var(--washi);font-size:17px;margin-bottom:4px}
+#bar{position:fixed;z-index:20;left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:auto;height:76px;border-radius:26px;padding:10px;display:flex;align-items:center;gap:12px}
+#bar button{width:64px;height:56px;border-radius:17px;display:grid;place-items:center;flex:none;background:#eef0f51f;transition:transform .15s var(--ease)}
+#bar button:active{transform:scale(.93)}
+#mic.off{background:var(--shu);color:var(--ai)}
+#stop:disabled{opacity:.35}
+#bar .ruler{flex:1}#bar .bar{height:56px}#bar .bar::before,#bar .bar::after{inset:20px 8px}#bar .pin{top:11px;bottom:11px}
+#pair{min-height:calc(100dvh - 190px);display:grid;align-content:center;gap:14px;max-width:340px;margin:auto}
+#pair h1{font-size:30px}
+#pin{width:100%;height:76px;font-size:40px;text-align:center;letter-spacing:.18em;padding-left:.18em;background:var(--ai2);border-radius:16px;box-shadow:inset 0 0 0 2px var(--ai3)}
+#pin:focus{outline:0;box-shadow:inset 0 0 0 2px var(--washi)}
+#wrong{color:var(--shu);font-weight:600;min-height:1.45em}
+#conn{width:372px;padding:22px}
+#conn .btn{width:100%;margin-top:8px}
+@media(min-width:600px){#main{grid-template-columns:1fr 1fr;align-items:start}#pads{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
+@media(max-height:480px){header{height:44px;margin-bottom:6px}#bar{height:60px;padding:6px}#bar button,#bar .bar{height:48px}#bar .bar::before,#bar .bar::after{inset:16px 8px}body{padding-bottom:84px}#pair{min-height:0}#pair h1{font-size:24px}#pin{height:56px}}
+</style></head><body>
+<header><div class="brand px" data-bell>Kazobi</div><div id="state"></div><button id="link" aria-haspopup="dialog"></button></header>
+<main id="main" hidden><section><h2>Scenes</h2><div id="scenes"></div><div class="empty" id="noscene" hidden></div></section><section><h2>Sounds</h2><div id="pads"></div><p class="empty" id="nosound" hidden><b>No sounds yet</b>Add them in Kazobi on your laptop. They show up here right away.</p></section></main>
+<form id="pair" hidden><h1>Connect to your laptop</h1><p class="soft">Scan the QR code in Kazobi on your laptop, or type the 6-digit PIN shown there.</p><input id="pin" class="px" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="6-digit PIN" placeholder="000000"><p id="wrong" role="alert"></p></form>
+<div id="bar" class="glass" hidden><button id="mic"></button><button id="stop" aria-label="Stop all sounds" data-i="stop"></button></div>
+<dialog id="conn" aria-labelledby="ct"><div class="dhead"><h2 id="ct">Connection</h2><button class="x" aria-label="Close" data-i="close"></button></div><div class="chain" id="chain"></div><button class="btn main" id="refresh">Refresh connection</button><button class="btn" id="full" hidden>Full screen</button></dialog>
+<div id="toast" role="status"></div>
+<script src="/base.js"></script><script src="/phone.js"></script></body></html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kazobi</title><link rel="icon" href="/icon.png"><link rel="stylesheet" href="/base.css">
+<style>
+body{height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr);padding:0 28px;overflow:hidden}
+header{display:flex;align-items:center;gap:12px;height:76px}
+#micbtn.off{color:var(--shu)}#micbtn svg.i{width:20px;height:20px}
+#state{display:flex;gap:14px;margin-left:auto;margin-right:8px}
+#link{gap:14px;padding:0 18px}
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;min-height:0}
+section{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0}
+.shead{display:flex;align-items:center;gap:18px;height:44px;margin-bottom:12px}
+.shead .soft{font-size:14px}
+.scroll{overflow-y:auto;padding:6px 6px 32px;margin:0 -6px;scrollbar-width:thin;scrollbar-color:var(--ai3) transparent}
+#scenes{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}
+#pads{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(124px,1fr))}
+.cell{position:relative}
+.corner{position:absolute;z-index:2;top:8px;right:8px;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#12172bcc;opacity:0;transition:opacity .15s}
+.corner svg.i{width:18px;height:18px}
+.cell:hover .corner,.corner:focus-visible,.hid .corner{opacity:1}
+@media(hover:none){.corner{opacity:1}}
+.hid .tile{opacity:.35}
+.cell.drag{opacity:.3}.cell.over .tile::before{opacity:1;background:var(--washi)}
+#add{width:100%;height:100%;min-height:130px;border:2px dashed var(--ai3);border-radius:14px;display:grid;place-content:center;justify-items:center;gap:8px;color:var(--soft);font-weight:600;font-size:14px;transition:.15s;text-align:center;padding:10px}
+#add:hover,.dropping #add{border-color:var(--washi);color:var(--washi)}
+#add svg.load{height:44px}
+.none #pads{height:calc(100% - 62px);margin-bottom:16px;grid-template-columns:1fr}.none #add{font-size:17px;gap:14px}
+#show{display:flex;gap:14px}#show svg.art{width:56px;height:56px}
+#vol{width:min(210px,16vw)}#vol .bar{height:44px}#vol .bar::before,#vol .bar::after{inset:16px 8px}
+.shead .right{margin-left:auto;display:flex;align-items:center;gap:14px}
+#warn{background:var(--ai2);border-radius:12px;padding:10px 14px;margin-bottom:14px;box-shadow:inset 4px 0 0 var(--shu);font-size:14px}
+.empty{padding:20px 0;max-width:44ch;display:grid;gap:14px;justify-items:start}.empty b{font-size:19px}.empty ol{color:var(--soft);padding-left:1.2em;display:grid;gap:6px}
+#conn{width:800px;padding:28px 30px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:38px}
+.two h3{font-size:15px;font-weight:650;margin-bottom:4px}
+.phones{display:grid;gap:2px;margin-top:4px}
+.phones div{display:flex;align-items:center;gap:8px;font-size:14px;min-height:30px}.phones span{flex:1;min-width:0;overflow-wrap:anywhere}
+.phones button{color:var(--soft);font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:4px}
+.phones button:hover{color:var(--washi)}
+select.field{appearance:none;padding-right:34px;background:var(--ai) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges' fill='%23a6aecd'%3E%3Cpath d='M1 4h3v1h-3zM8 4h3v1h-3zM2 5h3v1h-3zM7 5h3v1h-3zM3 6h6v1h-6zM4 7h4v1h-4zM5 8h2v1h-2z'/%3E%3C/svg%3E") no-repeat right 12px center/12px}
+.row{display:flex;gap:10px;align-items:center}
+#qr{width:100%;aspect-ratio:1;background:var(--washi);border-radius:16px;display:block;margin:10px 0 12px}
+#pinbig{font-size:34px;line-height:1.1}
+#url{font-size:16px;overflow-wrap:anywhere}
+details{font-size:14px;margin-top:16px}summary{cursor:pointer;font-weight:600}details ol{color:var(--soft);padding-left:1.2em;margin:8px 0 12px;display:grid;gap:4px}
+.foot{display:flex;gap:10px;align-items:center;margin-top:22px}
+.foot .gap{flex:1}
+.set{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 12px;align-items:center;font-size:14px;margin-top:20px;padding-top:18px;border-top:1px solid var(--ai3)}
+#micd{width:520px;padding:28px 30px}
+#meter{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;height:14px;margin:10px 0 4px}#meter i{background:var(--ai3)}#meter i.on{background:var(--washi)}
+#micd .node{padding-bottom:24px}#micd .node p b{display:inline;color:var(--washi)}#micd .field{margin-top:8px}
+#edit{width:720px;padding:28px 30px}
+#edit .cols{display:grid;grid-template-columns:200px minmax(0,1fr);gap:34px}
+#pic{width:200px;height:200px;display:grid;place-items:center;position:relative;background:var(--ai);clip-path:var(--notch);overflow:hidden}
+#pic svg.art{width:128px;height:128px}#pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#pick{width:100%;margin:12px 0 16px}
+#stock{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+#stock button{aspect-ratio:1;display:grid;place-items:center;border-radius:7px}#stock button:hover{background:var(--ai3)}#stock button[aria-pressed=true]{background:var(--ai3);box-shadow:inset 0 0 0 2px var(--washi)}
+#stock svg{width:22px;height:22px}
+#knobs{display:grid;gap:14px}
+#knobs .field{font-weight:600;font-size:17px;height:46px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--ai);border-radius:14px;padding:4px}
+.pick button{height:38px;border-radius:10px;font-weight:600;color:var(--soft);transition:.15s}.pick button[aria-pressed=true]{background:var(--ai3);color:var(--washi)}
+#toast{bottom:28px}
+@media(max-width:900px){body{height:auto;overflow:auto;padding:0 18px}main{grid-template-columns:1fr}.scroll{overflow:visible}.two,#edit .cols{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="brand px" data-bell>Kazobi</div><div id="state"></div><button class="btn" id="micbtn" aria-haspopup="dialog" data-i="mic">Microphone</button><button class="btn" id="link" aria-haspopup="dialog"><span id="linkicon"></span>Connection</button></header>
+<main>
+ <section><div class="shead"><h2>Scenes</h2><span class="soft" id="sync"></span></div><div class="scroll"><div id="scenes"></div><div class="empty" id="noscene" hidden></div></div></section>
+ <section id="sounds"><div class="shead"><h2>Sounds</h2><div class="right"><div id="vol"></div><button class="btn" id="stop" data-i="stop">Stop all</button></div></div><div class="scroll"><p id="warn" hidden></p><div id="pads"></div></div></section>
+</main>
+<input type="file" id="file" accept="audio/*,.mp3,.wav,.ogg,.flac,.m4a,.aac" multiple hidden><input type="file" id="image" accept="image/*" hidden>
+<dialog id="conn" aria-labelledby="ct"><div class="dhead"><h2 id="ct">Connection</h2><button class="x" aria-label="Close" data-i="close"></button></div>
+ <div class="two"><div><div class="chain" id="chain"></div><button class="btn main" id="refresh">Refresh connection</button>
+  <div class="set"><label for="out">Play sounds on</label><select class="field" id="out"></select><label for="micsel" hidden>Mic button controls</label><select class="field" id="micsel" hidden></select><label for="addr" hidden>Network</label><select class="field" id="addr" hidden></select></div><details><summary>Phone can't open the page?</summary><ol><li>Use the same Wi-Fi on both, not mobile data.</li><li>Avoid guest Wi-Fi. It usually blocks devices from seeing each other.</li><li>Let Kazobi through Windows Firewall, then choose Yes.</li></ol><button class="btn" id="fw">Allow in firewall</button></details></div>
+ <div><h3>Add a phone</h3><p class="soft" style="font-size:14px">Same Wi-Fi, then scan with the camera.</p><svg id="qr" role="img" aria-label="QR code for your phone"></svg><p class="soft" style="font-size:14px">Or open this address and type the PIN</p><div class="px" id="url"></div><div class="px" id="pinbig"></div></div></div>
+ <div class="foot"><span class="soft" style="font-size:14px">Closing the window keeps Kazobi running near the clock.</span><span class="gap"></span><button class="btn" id="quit">Quit Kazobi</button></div></dialog>
+<dialog id="micd" aria-labelledby="mt"><div class="dhead"><h2 id="mt">Microphone</h2><button class="x" aria-label="Close" data-i="close"></button></div>
+ <p class="soft" style="margin:-6px 0 20px">Send your voice and your sounds together to Discord, or any app with a microphone setting.</p><div class="chain" id="mchain"></div><button class="btn main" id="mon"></button></dialog>
+<dialog id="edit" aria-labelledby="et"><div class="dhead"><h2 id="et">Edit sound</h2><button class="x" aria-label="Close" data-i="close"></button></div><div class="cols"><div><div id="pic"></div><button class="btn" id="pick">Use my own image</button><div id="stock" role="group" aria-label="Kazobi pictures"></div></div><div id="knobs"></div></div><div class="foot"><button class="btn" id="del">Delete sound</button><span class="gap"></span><button class="btn main" id="try" data-i="play">Play</button></div></dialog>
+<div id="toast" role="status"></div>
+<script src="/base.js"></script><script src="/laptop.js"></script></body></html>

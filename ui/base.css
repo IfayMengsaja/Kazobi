@@ -1,0 +1,88 @@
+@font-face{font-family:Pixel;src:url(pixel.woff2) format("woff2");font-display:block;size-adjust:122%}
+@font-face{font-family:Body;src:url(text.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* Three colours: ai (indigo), washi (paper), shu (vermilion). Every other tone is a lighter step of indigo.
+   Shu marks what is live, playing, or needs attention. */
+:root{color-scheme:dark;--ai:#12172b;--washi:#eef0f5;--shu:#f0502f;--ai2:#1c2341;--ai3:#2c3560;--mid:#7d88b6;--soft:#a6aecd;--ease:cubic-bezier(.2,.8,.3,1);
+--notch:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:var(--ai);-webkit-text-size-adjust:100%}
+body{font:500 15px/1.45 Body,system-ui,sans-serif;color:var(--washi)}
+button,input,select{font:inherit;color:inherit;border:0;background:none;padding:0}
+button{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+:focus-visible{outline:2px solid var(--washi);outline-offset:3px}
+.px,h1,h2{font-family:Pixel,Body,sans-serif;font-weight:400}
+h1,h2{font-size:22px;line-height:1.1}
+.soft{color:var(--soft)}
+svg.i{width:24px;height:24px;display:block;flex:none}
+.brand{display:flex;align-items:center;gap:10px;font-size:26px;line-height:1}
+.brand svg{height:36px}
+/* Glass is only for controls that float above content */
+.glass{background:linear-gradient(170deg,#eef0f53d,#eef0f51a 45%,#eef0f526);box-shadow:inset 0 1px 0 #eef0f573,inset 0 0 0 1px #eef0f51f,0 12px 32px #070a1699;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 20px;border-radius:14px;font-weight:600;background:var(--ai3);transition:background .15s,transform .15s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--washi);color:var(--ai)}
+@media(hover:hover){.btn:not(.main):hover{background:#38437a}}
+/* Tiles: pixel-notched corners */
+.tile{position:relative;display:block;width:100%;text-align:left;transition:transform .15s var(--ease),filter .2s}
+.tile::before{content:"";position:absolute;inset:-4px;background:var(--shu);clip-path:var(--notch);opacity:0;transition:opacity .12s}
+.tile:active{transform:scale(.96)}
+.tile.on{filter:drop-shadow(0 0 12px #f0502f73)}.tile.on::before{opacity:1}
+.tile.wait::before{opacity:1;background:var(--soft)}
+.face{position:relative;display:flex;flex-direction:column;clip-path:var(--notch);background:var(--ai2);overflow:hidden}
+@media(hover:hover){.tile:hover .face{background:var(--ai3)}}
+.name{font-weight:600;font-size:14px;line-height:1.2;min-height:46px;padding:0 11px;display:flex;align-items:center;transition:background .12s,color .12s}
+.name span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.tile.on .name{background:var(--shu);color:var(--ai)}
+.view{position:relative;display:grid;place-items:center;overflow:hidden;background:color-mix(in srgb,var(--ai) 60%,#000)}
+.scene .view{aspect-ratio:16/9}
+.view>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.view>.no{font-size:30px;color:var(--soft)}
+.pad .view{aspect-ratio:1/.8;background:none}
+.pad .view svg.art{height:74%;width:auto}
+.pad .run{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--shu);transform-origin:0 0;transform:scaleX(0)}
+.pad .name{position:relative}
+.pad.on .run{background:var(--ai);bottom:0}
+.pad.broken .view{opacity:.3}
+/* Ruler slider */
+.ruler{display:grid;gap:2px;min-width:0}
+.ruler .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600}
+.ruler .top small{font:inherit;font-weight:500;color:var(--soft)}
+.ruler .val{font-size:18px}
+.ruler .bar{position:relative;height:36px}
+.ruler .bar::before,.ruler .bar::after{content:"";position:absolute;inset:12px 8px;background:repeating-linear-gradient(90deg,#eef0f547 0 2px,transparent 2px 8px)}
+.ruler .bar::after{background:repeating-linear-gradient(90deg,var(--washi) 0 2px,transparent 2px 8px);clip-path:inset(0 calc(100% - var(--p)*100%) 0 0)}
+.ruler .bar.rev::after{clip-path:inset(0 0 0 calc(var(--p)*100%))}
+.ruler .pin{position:absolute;z-index:1;top:4px;bottom:4px;width:8px;margin-left:-4px;left:calc(8px + var(--p)*(100% - 16px));background:var(--washi);box-shadow:0 0 12px #eef0f580}
+.ruler input{position:absolute;z-index:2;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y;margin:0}
+.ruler input::-webkit-slider-thumb{width:16px;height:36px}
+.ruler:has(input:focus-visible) .bar{outline:2px solid var(--washi)}
+/* Connection: three linked blocks, phone - laptop - OBS. Hollow vermilion = that link is down */
+.links{width:46px;height:14px;display:block}
+.links .up{fill:var(--washi)}.links .down{fill:var(--shu)}
+.checking .links g{animation:blink .75s steps(2) infinite}.checking .links g:nth-of-type(2){animation-delay:.15s}.checking .links g:nth-of-type(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.2}}
+.field{background:var(--ai);border-radius:12px;height:42px;padding:0 12px;width:100%;min-width:0;box-shadow:inset 0 0 0 1px var(--ai3);text-overflow:ellipsis}
+dialog{color:inherit;border:0;padding:0;margin:auto;background:var(--ai2);border-radius:26px;box-shadow:inset 0 1px 0 #eef0f54d,inset 0 0 0 1px #eef0f51a,0 30px 90px #05070f;max-width:calc(100vw - 28px);max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#0a0d1bb8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog[open]{animation:pop .2s var(--ease)}dialog[open]::backdrop{animation:fade .2s}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}@keyframes fade{from{opacity:0}}
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.x{width:44px;height:44px;margin:-8px -10px -8px 0;display:grid;place-items:center;color:var(--soft);border-radius:12px}.x:hover{color:var(--washi)}
+.x svg.i{width:18px;height:18px}
+.chain{display:grid;margin-bottom:18px}
+.node{display:grid;grid-template-columns:20px minmax(0,1fr) auto;column-gap:14px;position:relative;padding-bottom:20px}
+.node:last-child{padding-bottom:0}
+.node .dot{width:20px;height:20px;margin-top:1px;background:var(--washi)}
+.node.down .dot{background:none;box-shadow:inset 0 0 0 4px var(--shu)}
+.node.idle .dot{background:none;box-shadow:inset 0 0 0 4px var(--soft)}
+.node:not(:last-child)::before{content:"";position:absolute;left:8px;top:24px;bottom:2px;width:4px;background:repeating-linear-gradient(var(--soft) 0 4px,transparent 4px 8px)}
+.node b{display:block;font-weight:650;overflow-wrap:anywhere}
+.node p{color:var(--soft);font-size:14px}
+.node ol{padding-left:1.2em;margin-top:6px;color:var(--soft);font-size:14px;display:grid;gap:3px}
+#toast{position:fixed;z-index:60;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:.2s var(--ease);background:var(--washi);color:var(--ai);border-radius:14px;padding:11px 17px;font-weight:600;width:max-content;max-width:min(92vw,460px)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.load rect{animation:build 1.8s steps(1) infinite both;animation-delay:calc(var(--n)*16ms)}
+@keyframes build{0%{opacity:0}4%,78%{opacity:1}82%,100%{opacity:0}}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:17px;color:var(--shu)}.live::before{content:"";width:8px;height:8px;background:currentColor;box-shadow:0 0 10px currentColor}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.load rect{animation:none}}
